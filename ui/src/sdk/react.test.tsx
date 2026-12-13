@@ -7,7 +7,7 @@ import type { CodefyUIPluginAPI, SerializedGraph } from './index';
 
 /**
  * A fake host API whose graph can be mutated to drive onGraphChanged. The
- * members apiVersion 3-5 added are stubs: the helpers tested here never call
+ * members added in later API versions are stubs: the helpers tested here never call
  * them, but the type has them.
  */
 function makeFakeApi() {
@@ -29,6 +29,8 @@ function makeFakeApi() {
       toast: vi.fn(),
       addPanel: vi.fn(),
       removePanel: vi.fn(),
+      setPanelOpen: vi.fn(),
+      isPanelOpen: vi.fn(() => false),
       addToolbarButton: vi.fn(() => () => {}),
       removeToolbarButton: vi.fn(),
     },
@@ -47,6 +49,8 @@ function makeFakeApi() {
       snapshot: vi.fn(),
       applyOperations: vi.fn(),
       onChanged: vi.fn(() => () => {}),
+      saveGraph: vi.fn(),
+      openSavedGraph: vi.fn(),
     },
     nodes: { registerRenderer: () => () => {} },
     events: { onExecution: vi.fn(() => () => {}) },
