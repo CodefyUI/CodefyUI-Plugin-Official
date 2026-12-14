@@ -169,6 +169,8 @@ pnpm build        # emits ../frontend/index.js (commit it)
 pnpm dev          # rebuild on every change — pair with `cdui plugin dev`
 ```
 
+The editor loads the production ESM directly. Edit `ui/src`, not the generated bundle. `pnpm build` also imports the actual output in a mock editor and checks the panel, styles, graph operation and renderer lifecycle before you ship it. A checkout still works without Node on the user's machine.
+
 The manifest points at the built bundle:
 
 ```toml
